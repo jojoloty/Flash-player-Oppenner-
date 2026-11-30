@@ -1,0 +1,34 @@
+LECTEUR FLASH (Ruffle) — Windows + Android
+
+0) Préparation commune (une seule fois) — nécessite Node.js (nodejs.org)
+   Dans ce dossier :   npm install
+                       npm run setup        (copie Ruffle dans www/ruffle)
+
+WINDOWS
+   Tester :            npm start
+   Créer le .exe :     npm run dist         (résultat dans dist/, exécutable portable)
+
+ANDROID
+   1. Faire d’abord l’étape 0 (le dossier www/ruffle doit exister).
+   2. Ouvrir le dossier "android" dans Android Studio, attendre la synchronisation.
+   3. Build > Build APK(s), puis installer l’APK sur le téléphone.
+   Orientation : paysage (modifiable dans AndroidManifest.xml, screenOrientation).
+   Android 5.0 minimum, avec "Android System WebView" à jour (Play Store).
+
+COMMANDES PERSONNALISABLES (surtout pour Android)
+   "Commandes" affiche/masque les boutons à l’écran.
+   "Modifier" : glisser un bouton pour le déplacer, le toucher pour choisir sa
+   touche et son nom, "+ Bouton" pour en ajouter, curseur pour la taille.
+   La disposition est enregistrée séparément pour chaque jeu.
+
+COMPILER SUR GITHUB (sans rien installer)
+   1. Créez un compte sur github.com, puis un nouveau dépôt (New repository).
+   2. Envoyez-y TOUT le contenu de ce dossier (Add file > Upload files),
+      y compris le dossier caché ".github". S’il n’est pas pris en compte :
+      Add file > Create new file, nom ".github/workflows/build.yml",
+      et collez le contenu du fichier du même nom.
+   3. Onglet "Actions" > "Compiler Lecteur Flash" > "Run workflow"
+      (ou il se lance tout seul à chaque envoi).
+   4. Après quelques minutes, ouvrez l’exécution terminée : en bas, section
+      "Artifacts", téléchargez "lecteur-flash-android" (zip contenant l’APK)
+      et "lecteur-flash-windows" (zip contenant le .exe).

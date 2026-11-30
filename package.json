@@ -1,0 +1,22 @@
+{
+  "name": "lecteur-flash",
+  "version": "1.0.0",
+  "description": "Lecteur de jeux Flash basé sur Ruffle",
+  "main": "main.js",
+  "scripts": {
+    "setup": "node setup-ruffle.js",
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "@ruffle-rs/ruffle": "latest",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.lecteurflash.app",
+    "productName": "Lecteur Flash",
+    "files": ["main.js", "www/**/*"],
+    "win": { "target": "portable" }
+  }
+}
